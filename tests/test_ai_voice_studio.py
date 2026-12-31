@@ -70,7 +70,10 @@ class AIVoiceStudioTests(unittest.TestCase):
             )
 
             self.assertTrue(res_path.is_file())
-            self.assertEqual(res_path, out_file)
+            # Windows may expose the same temporary directory through its long
+            # path and 8.3 short-path aliases. Compare file identity rather than
+            # the textual spelling of the two paths.
+            self.assertTrue(os.path.samefile(res_path, out_file))
             self.assertGreater(res_path.stat().st_size, 0)
             self.assertGreaterEqual(len(prog_updates), 3)
 
