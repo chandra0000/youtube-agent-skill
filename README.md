@@ -132,3 +132,39 @@ Restart Antigravity or start a new session, then ask it to list the available sk
 The global path above is the path verified in the Antigravity CLI setup used for this repository. If a future Antigravity release changes its supported skills directory, follow the current Antigravity documentation.
 
 The six Python utilities require Python 3 and use only the standard library. They can be run directly from the repository; no third-party Python packages are required.
+
+## Repository-local AnimaTube and Little Dreamers studio
+
+This fork also contains a separate local-first desktop application and production pipeline under `animatube/`. These are repository-specific additions; they are not part of the upstream twelve-skill package described above.
+
+- Desktop editor and project format: see [AnimaTube README](animatube/README.md).
+- Little Dreamers production architecture and workflow: see [production studio documentation](docs/production_studio/).
+- Character and episode constraints: see [Little Dreamers character bible](little-dreamers/characters/CHARACTER_BIBLE.md) and the production-health guide.
+- The six approved character designs and their canonical references must be preserved. Do not replace or regenerate approved references as part of routine code maintenance.
+
+### Run the local application
+
+From the repository root, using Python 3.10 or later:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-animatube.txt
+python -m animatube
+```
+
+On macOS/Linux, activate with `source .venv/bin/activate`. FFmpeg must be available on `PATH` for video export.
+
+### Run the repository regression checks
+
+The GitHub Actions workflow installs the desktop dependencies and runs:
+
+```bash
+python -m compileall -q skills tests animatube
+python -m unittest discover -s tests -v
+python -m animatube.pipeline.production_health
+```
+
+The production-health preflight checks local prerequisites and the Little Dreamers source assets/storyboard. It does not certify final visual quality, lip-sync quality, physical-device rendering, or publish videos. Human review of rendered output remains required.
+
+Keep the upstream skill package and this fork's AnimaTube application clearly distinguished when documenting releases or distributing installation instructions.
